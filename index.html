@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎄 SUTRADARA AGENT 🎄 Ugliest Sweater Edition</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Comic Sans MS","Chalkboard SE",cursive;color:#fff;
+background:repeating-linear-gradient(45deg,#7a0c0c 0 60px,#0c5a1e 60px 120px,#7a0c0c 120px 180px);
+min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.lights{display:flex;justify-content:space-between;padding:6px 10px;background:#123}
+.bulb{width:22px;height:22px;border-radius:50%;animation:blink .7s infinite alternate}
+@keyframes blink{from{filter:brightness(.4)}to{filter:brightness(1.8);box-shadow:0 0 22px currentColor}}
+header{text-align:center;padding:18px 10px 4px}
+h1{font-size:clamp(30px,6vw,58px);margin:0;color:#ffe600;
+text-shadow:3px 3px 0 #d40000,-3px -3px 0 #00a651,0 0 30px #ff0;letter-spacing:2px}
+.sub{font-size:clamp(15px,2.6vw,22px);color:#b6ffb6;text-shadow:2px 2px #000}
+.marquee{background:#ffe600;color:#c00;font-weight:bold;padding:6px;overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;animation:scroll 18s linear infinite}
+@keyframes scroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+main{max-width:980px;margin:18px auto;padding:0 14px 60px;position:relative;z-index:2}
+.card{background:#fff8dc;color:#222;border:6px dashed #d40000;border-radius:24px;
+padding:20px;box-shadow:0 0 0 6px #0c5a1e,0 18px 40px #000a;margin-bottom:22px}
+.card h2{margin:0 0 10px;color:#b30000}
+textarea,input,select{width:100%;padding:13px;font:inherit;font-size:18px;border:3px solid #0c5a1e;border-radius:14px;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+label{font-weight:bold;color:#0c5a1e}
+button.big{width:100%;padding:18px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;font:inherit;font-size:26px;font-weight:bold;cursor:pointer;
+background:linear-gradient(#ff5252,#b30000);color:#ffe600;border:5px solid #ffe600;border-radius:999px;
+box-shadow:0 8px 0 #600;animation:pulse 1.2s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.025)}}
+button.big:active{transform:translateY(6px);box-shadow:0 2px 0 #600}
+#status{text-align:center;font-weight:bold;color:#ffe600;text-shadow:1px 1px #000;margin:10px}
+.mascot{font-size:74px;text-align:center;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}
+.out{display:none}
+pre{white-space:pre-wrap;background:#10240f;color:#c8ffc8;padding:16px;border-radius:14px;
+font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.55;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}td,th{overflow-wrap:anywhere;word-break:break-word}
+th,td{border:2px solid #0c5a1e;padding:8px;text-align:left;vertical-align:top}
+th{background:#0c5a1e;color:#ffe600}
+.bad{background:#ffd7d7;border:3px solid #d40000;border-radius:12px;padding:10px;margin:8px 0}
+.stamp{font-size:26px;font-weight:bold;color:#0c5a1e;text-align:center}
+.copy{float:right;background:#ffe600;border:3px solid #b30000;border-radius:999px;
+padding:6px 14px;font:inherit;font-weight:bold;cursor:pointer}
+footer{text-align:center;color:#ffe600;text-shadow:1px 1px #000;padding:20px}
+.card{overflow:hidden}.card p,.card li{overflow-wrap:anywhere}
+@media(max-width:640px){.card{padding:14px;border-width:4px}table{font-size:12px}th,td{padding:5px}.row{grid-template-columns:1fr}
+h1{font-size:34px}button.big{font-size:19px;padding:14px}pre{font-size:12px}}
+</style></head><body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<header>
+<div class="mascot">🦌🎬🧦</div>
+<h1>SUTRADARA AGENT</h1>
+<div class="sub">★ UGLIEST SWEATER EDITION ★ a serious AI film director in a terrible sweater ★</div>
+</header>
+<div class="marquee"><span>🎄 ONE IDEA IN → CONCEPT + SHOT LIST + 9-PARAGRAPH PROMPT + LAYERED CHECKLIST + CAPTION OUT 🎄 NO HASHTAGS 🎄 CONCEPT FIRST, PROMPT LAST 🎄 RUNS ON A FLY.IO SPRITE 🎄</span></div>
+<main>
+<div id="status">checking connector…</div>
+<section class="card">
+<h2>🎅 1. Give the director ONE sentence</h2>
+<textarea id="idea" rows="3">A hunter who lives inside a giant beetle house says goodbye to it every dawn and hunts beasts bigger than his home</textarea>
+<div class="row">
+<label>Genre<select id="genre"><option>fantasy</option><option>horror</option><option>drama</option><option>comedy</option><option>action</option><option>ads</option></select></label>
+<label>Duration<select id="duration"><option>15</option><option selected>30</option><option>45</option><option>60</option><option>90</option></select></label>
+<label>Format<select id="format"><option selected>9:16</option><option>16:9</option><option>1:1</option></select></label>
+<label>Dialogue<select id="language"><option selected>Indonesian</option><option>English</option><option>Japanese</option><option>none, SFX only</option></select></label>
+</div>
+<button class="big" id="go">🎬 DIRECT MY FILM, SANTA! 🎬</button>
+</section>
+
+<section class="card out" id="result">
+<h2 id="title"></h2>
+<p><b>Logline:</b> <span id="logline"></span></p>
+<p><b>Concept:</b> <span id="concept"></span></p>
+<p><b>Hook (0.5s):</b> <span id="hook"></span></p>
+<h2>🎞️ Shot list, per second</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Shot</th><th>Camera</th><th>Action</th><th>Audio</th></tr></thead>
+<tbody id="shots"></tbody></table></div>
+<h2>📜 9-paragraph video prompt <button class="copy" data-copy="prompt9">copy</button></h2>
+<pre id="prompt9"></pre>
+<h2>✅ Layered verification checklist</h2>
+<ul id="checklist"></ul>
+<h2>📣 Caption (no hashtags, ever) <button class="copy" data-copy="caption">copy</button></h2>
+<pre id="caption"></pre>
+<p id="source" style="font-weight:bold;color:#b30000"></p>
+</section>
+
+<section class="card">
+<h2>🦌 2. Continuity Agent — the star</h2>
+<p>Project Bible locks: <b id="bibleName">loading…</b> (persistent on the Sprite disk, auto-applied to every prompt)</p>
+<p>Scene format, one beat per line: <code>Name | outfit | voice | dialogue</code></p>
+<textarea id="scene" rows="4" placeholder="Plant the errors, then catch them…"></textarea>
+<div class="row">
+<button class="big" id="plant">🌱 TANAM KESALAHAN</button>
+<button class="big" id="check">🔎 CHECK CONTINUITY</button>
+<button class="big" id="fix">🪄 FIX IN 1 CLICK</button>
+</div>
+<div class="row">
+<button class="big" id="boxSave">📦 SAVE BIBLE TO BOX</button>
+<button class="big" id="boxFetch">📥 FETCH BIBLE FROM BOX</button>
+</div><pre id="boxOut">Box connector proof appears here</pre>
+<div id="violations"></div><div class="stamp" id="stamp"></div>
+</section>
+<section class="card">
+<h2>🧮 3. Estimate + tracker</h2>
+<div class="row">
+<label>Duration (s)<input id="estDur" type="number" value="60"></label>
+<label>Clip (s)<input id="estClip" type="number" value="30"></label>
+<label>Credits / second<input id="estCps" type="number" value="6"></label>
+<label>Frame cost<input id="estFrame" type="number" value="1"></label>
+</div>
+<button class="big" id="estBtn">🧮 ESTIMATE BEFORE GENERATE</button>
+<pre id="estOut">frames, clips, duration and credits appear here</pre>
+<p id="progress"></p>
+<div class="row">
+<label>Minute done<input id="trackMinute" type="number" value="35"></label>
+<label>Credits spent<input id="trackCredits" type="number" value="363"></label>
+</div>
+<button class="big" id="trackBtn">📌 MARK MINUTE DONE</button>
+</section>
+<section class="card">
+<h2>🔥 4. Galak Director + captions</h2>
+<button class="big" id="roastBtn">🔥 ROAST MY IDEA, DIRECTOR</button>
+<pre id="roastOut">the director does not just say yes</pre>
+<button class="big" id="capBtn">📣 MAKE CAPTIONS (NO HASHTAGS)</button>
+<pre id="capOut">captions appear here</pre>
+<button class="big" id="panic">🚨 PANIC SWEATER MODE 🚨</button>
+</section>
+</main>
+<footer>Built for Fly.io Hackmas 🎄 agent on a Sprite + Sprites connector 🎄 the sweater is ugly, the directing is not</footer>
+<script>
+// blinking bulbs
+const colors=['#ff1744','#ffe600','#00e676','#2979ff','#ff9100','#e040fb'];
+const L=document.getElementById('lights');
+for(let i=0;i<28;i++){const b=document.createElement('div');b.className='bulb';
+b.style.background=b.style.color=colors[i%colors.length];b.style.animationDelay=(i*.09)+'s';L.appendChild(b);}
+// snow
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,flakes=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+flakes=Array.from({length:160},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.5+Math.random()*1.6,d:Math.random()*2-1}));}
+addEventListener('resize',resize);resize();
+(function snow(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';
+for(const f of flakes){x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();
+f.y+=f.s;f.x+=f.d*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W;}}requestAnimationFrame(snow);})();
+
+fetch('/api/status').then(r=>r.json()).then(s=>{
+document.getElementById('status').textContent=s.box_configured
+?'🟢 Sprites connector ACTIVE (Box) — Project Bible lives in Box, credential never enters the Sprite'
+:'🟡 Local directing engine';});
+
+document.getElementById('go').onclick=async()=>{
+const btn=document.getElementById('go');btn.textContent='🎅 DIRECTING… CHECKING LAYERS…';btn.disabled=true;
+try{
+const r=await fetch('/api/direct',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({idea:document.getElementById('idea').value,options:{
+genre:genre.value,duration:+duration.value,format:format.value,language:language.value}})});
+const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);
+title.textContent='🎬 '+d.title;logline.textContent=d.logline;concept.textContent=d.concept;hook.textContent=d.hook;
+shots.innerHTML=d.shots.map(s=>`<tr><td>${s.time}</td><td><b>${s.shot}</b></td><td>${s.camera}</td><td>${s.action}</td><td>${s.audio}</td></tr>`).join('');
+prompt9.textContent=d.prompt9;caption.textContent=d.caption;
+checklist.innerHTML=d.checklist.map(i=>`<li>${i}</li>`).join('');
+source.textContent='Source: '+d.source;
+result.style.display='block';result.scrollIntoView({behavior:'smooth'});
+}catch(e){alert('Director error: '+e.message);}
+btn.textContent='🎬 DIRECT MY FILM, SANTA! 🎬';btn.disabled=false;};
+
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
+b.textContent='copied! 🎄';setTimeout(()=>b.textContent='copy',1500);});
+
+const post=async(u,b={})=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json();};
+fetch('/api/bible').then(r=>r.json()).then(b=>{bibleName.textContent=b.project;
+progress.textContent='Progress tracker: minutes done '+(b.progress.minutes_done||[]).join(', ')+' · clips '+b.progress.clips_done+' · credits spent '+b.progress.credits_spent;});
+plant.onclick=async()=>{const d=await post('/api/plant');scene.value=d.scene;violations.innerHTML='<p>'+d.hint+'</p>';stamp.textContent='';};
+check.onclick=async()=>{const d=await post('/api/check',{scene:scene.value});
+violations.innerHTML=d.clean?'<p>✅ No violations. Locks intact.</p>':d.violations.map(v=>
+`<div class="bad">🚨 <b>Beat ${v.beat} — ${v.type}</b><br>${v.detail}<br><b>Lock broken:</b> ${v.lock}</div>`).join('');
+stamp.textContent=d.stamp||'';};
+fix.onclick=async()=>{const d=await post('/api/fix',{scene:scene.value});scene.value=d.scene;
+violations.innerHTML='<p>✅ Fixed against the Project Bible.</p>';stamp.textContent=d.stamp;document.querySelector('.mascot').style.animationDuration='.25s';setTimeout(()=>document.querySelector('.mascot').style.animationDuration='1s',4000);};
+boxSave.onclick=async()=>{boxOut.textContent=JSON.stringify(await post('/api/box/save'),null,2);};
+boxFetch.onclick=async()=>{const d=await post('/api/box/fetch');boxOut.textContent=JSON.stringify(d,null,2);
+if(d.project)bibleName.textContent=d.project;};
+roastBtn.onclick=async()=>{const d=await post('/api/roast',{idea:document.getElementById('idea').value});
+roastOut.textContent=d.verdict+'\n\n'+d.weak_points.map(w=>'- '+w).join('\n')+'\n\n'+d.director_order;};
+capBtn.onclick=async()=>{const d=await post('/api/captions',{idea:document.getElementById('idea').value});
+capOut.textContent=d.captions.join('\n\n')+'\n\nRule: '+d.rule;};
+trackBtn.onclick=async()=>{const d=await post('/api/track',{label:'minute '+trackMinute.value,minute:+trackMinute.value,clips:2,credits:+trackCredits.value});
+progress.textContent='Progress tracker: minutes done '+(d.progress.minutes_done||[]).join(', ')+' · clips '+d.progress.clips_done+' · credits spent '+d.progress.credits_spent;};
+let panicOn=false;panic.onclick=()=>{panicOn=!panicOn;document.querySelector('.mascot').style.animationDuration=panicOn?'.15s':'1s';
+document.querySelectorAll('.bulb').forEach(b=>b.style.animationDuration=panicOn?'.08s':'.7s');
+panic.textContent=panicOn?'🦌🦌🦌 SWEATER OVERDRIVE 🦌🦌🦌':'🚨 PANIC SWEATER MODE 🚨';};
+estBtn.onclick=async()=>{const d=await post('/api/estimate',{duration:+estDur.value,clip_seconds:+estClip.value,credit_per_second:+estCps.value,frame_cost:+estFrame.value});
+estOut.textContent=`Duration ${d.duration_seconds}s = ${d.clips} clips x ${d.clip_seconds}s\nFrames (1 start frame/shot): ${d.frames} x ${estFrame.value} = ${d.frame_credits} credits\nVideo: ${d.duration_seconds}s = ${d.video_credits} credits\nTOTAL: ${d.total_credits} credits\n${d.note}`;};
+</script></body></html>
